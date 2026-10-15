@@ -1,303 +1,263 @@
-# Stroller Fold Assist
+# Stroller Fold Assist: press-down release
 
-A clamp-on accessibility aid for the **Mamazing Ultra Air** and similar
-lightweight strollers. These strollers fold only when you press and hold a
-small **safety button** and then, while still holding it, press a larger
-**fold paddle**.
+A clamp-on accessibility aid for the **Mamazing Ultra Air** stroller. It
+replaces the two-step fold release, which needs pinch strength and
+coordination, with **a single downward press of the palm**. It's designed for
+someone with weak hands.
 
-The aid is for someone with weak hands who finds either of these hard:
+It attaches to the outside of the handlebar with two bolted clamps. It doesn't
+open the housing, needs no drilling, and changes nothing on the stroller.
 
-* **Force:** pushing a small button hard enough.
-* **Coordination:** holding one control while working a second one.
+## The stroller's controls
 
-It fits on the outside of the handlebar with two bolted clamps. It doesn't
-require opening the housing, drilling, gluing, or modifying any part of the
-stroller. Undo four bolts and a strap, and the stroller is back to how it came.
+| Seen from where the pusher stands | Seen from an angle |
+|---|---|
+| ![Safety button and paddle, rear view](images/photo_controls_rear.jpg) | ![Safety button and paddle, angled view](images/photo_controls_angle.jpg) |
 
-![Assembly on a stand-in handlebar, seen from above and behind](images/assembly_top_view.png)
+The fold controls sit in a housing that hangs **under** the middle of the
+handlebar:
 
-| Part | Colour | What it does |
-|---|---|---|
-| Frame + lower clamps | blue | Clamps to the handlebar on both sides of the fold housing and holds the lever pivot. |
-| Rocker lever | yellow | A large palm pad on a lever. Pressing the pad pushes the safety button through an adjustable screw tip, with about 3× leverage. |
-| Paddle shoe | green | A sleeve strapped over the end of the fold paddle. It makes the paddle longer, so it needs less force, and ends in a wide finger bar. |
+* **Safety button** (small, square): on the sloping lower-rear face. It faces
+  the person pushing, angled about 45° toward the ground, and is pressed **in**,
+  which means forward and up.
+* **Fold paddle** (wide, grey): along the bottom of the housing. It's pushed
+  **straight up**, but only while the safety button is held in.
 
-**How it's used.** The palm rests on the yellow pad and the fingers curl
-around the green bar under the handlebar. One whole-hand squeeze presses the
-safety button through the lever and pulls the paddle through the shoe. The
-small two-part finger movement becomes one large, slow squeeze.
+## How the aid works
 
-The safety interlock stays in place. The two controls still move separately,
-and the stroller's own interlock still stops the paddle until the button is
-in. Nothing holds the button down at rest.
+![The aid fitted, seen from behind and above](images/assembly_from_behind.png)
 
-> **Note on the dimensions.** I couldn't find published dimensions or close-up
-> photos of the Ultra Air's fold controls. Every number in `fold_assist.scad`
-> is a placeholder. The grey box and red and orange shapes in the pictures are
-> stand-ins for the real handlebar, button and paddle. The design is fully
-> parametric: you measure your stroller (about 15 minutes), enter the numbers,
-> and the model rebuilds to fit. It also checks itself and stops with a clear
-> message if a dimension would make the parts collide.
+| At rest (lock on) | Fully pressed |
+|---|---|
+| ![Side view at rest](images/side_rest.png) | ![Side view pressed](images/side_pressed.png) |
 
----
+*Side views with the right-hand side plate hidden. Grey = handlebar and
+housing, red = safety button, orange = paddle, yellow = lever, green =
+stirrup, purple = lock knob.*
 
-## 1. Safety rules (read these first)
+1. **One lever (yellow)** pivots on a rod behind the housing. Pressing the
+   **palm pad** down turns it.
+2. **Button:** the lever's lower arm carries a spring-loaded plunger. The
+   pivot position is calculated so the plunger moves **straight along the
+   button's 45° axis**, with no sideways scrub. The button goes in during
+   the first ~6 mm of pad travel.
+3. **Paddle:** the two front arms lift a **stirrup (green)** whose tray sits
+   under the paddle. There's a deliberate ~5 mm gap, so the tray only reaches
+   the paddle **after** the button is fully in. The stroller's own interlock
+   therefore always sees the button first and then the paddle, as designed.
+   The stirrup runs in vertical slots, so it pushes the paddle **straight up**.
+4. While the paddle is lifted, the plunger's spring compresses (about 5 mm),
+   so the button is held in **without being overloaded**.
+5. **Lock:** at rest, a foot on the lock slider sits on a collar on the stop
+   rod, so the lever can't move. Leaning on the handlebar or hanging a bag
+   strap over the pad can't fold the stroller. To fold:
+   **push the purple knob, on the left edge of the pad, toward the centre,
+   then press the pad.** She can do both with one hand, or slide the knob
+   with her left hand and press with her right palm. An elastic band pulls the lock back on as soon as the lever has
+   come back up.
+6. **End stop:** the lever stops after the paddle has travelled its full
+   distance, so neither control can be pushed past its limit.
 
-1. **Never fold the stroller with a child in it**, and keep children's fingers
-   clear of the fold joints. The aid makes folding easier, so take extra care.
-2. **Don't defeat the safety button.** Don't tape, zip-tie or wedge the button
-   down, and don't adjust the pusher so it rests on the button. At rest there
-   must be a visible gap of about 0.5 mm between the pusher tip and the button
-   (see step 7).
-3. **After every unfold, check the frame has locked.** Listen for the click and
-   push down firmly on the handlebar before putting a child in.
-4. **Don't hang bags or anything else on the palm pad or the finger bar.**
-5. **Check the clamp bolts every few weeks.** If a clamp ever slips or rotates,
-   stop using the aid until it's re-tightened.
-6. **Print in PETG or ASA, not PLA.** PLA softens and creeps in a hot car boot.
-7. Fitting accessories may affect the warranty. The aid leaves no marks, so you
-   can take it off before a warranty claim.
+| Plunger at rest | Plunger at full press (spring compressed) |
+|---|---|
+| ![Plunger section, rest](images/plunger_section_rest.png) | ![Plunger section, pressed](images/plunger_section_pressed.png) |
 
----
+**Estimated force** (with placeholder control forces of 10 N for the button
+and 20 N for the paddle): about **0.6 kg** of palm force at the start of the
+press, rising to about **2.6 kg** at the end, over **15 mm** of pad travel.
+It uses arm or body weight, not grip. A longer `pad_arm` lowers the force.
+Once you measure the real control forces (section 3), the model prints the
+real estimate.
 
-## 2. Options to consider before printing
+![Underside: stirrup tray under the paddle](images/underside.png)
 
-**Commercial products.** I found no commercial fold-assist accessory for this
-stroller, or for button-and-paddle stroller folds in general. Searches of
-retailers, reviews, the user manual, and the Printables and Thingiverse model
-sites turned up nothing. Commercial "adaptive strollers" exist, but they're
-entire special-needs strollers for the child, not aids for a parent with
-limited hand function. So the realistic paths are:
-
-* **Ask Mamazing support.** Describe the disability and ask whether they offer
-  an alternative handlebar, a lower-force safety button spring, or official
-  advice on accessories. It costs nothing and may get you replacement parts.
-* **Free volunteer builders.** *Makers Making Change* (makersmakingchange.com)
-  matches people with disabilities to volunteers who build assistive devices,
-  often for the cost of materials. Local makerspaces, university engineering
-  clubs and *Tikkun Olam Makers* chapters do similar work. Bring them this
-  folder.
-* **An occupational therapist (OT)** can watch your wife fold the stroller and
-  advise. For example, they can tell whether a palm press or a finger squeeze
-  suits her hands better, and that answer decides which way to set up this
-  design.
-* **If you ever replace the stroller,** test the fold in a shop before buying.
-  Look for one large control instead of two small ones, a release you work by
-  pressing with the palm or pulling a strap, and a low release force.
-
-Don't use these quick fixes: taping the safety button down, or jamming
-something into the housing. Both remove the protection against the stroller
-folding with a child inside.
+> **The dimensions are estimates.** I read every number in
+> `fold_assist.scad` off two photos, so the default parts **will not fit
+> without measuring**. The model is fully parametric. Enter your measurements
+> and it recalculates the pivot, the timing gaps, the spring travel and the
+> stops. If something would collide, it stops with a message saying which
+> number to change.
 
 ---
 
-## 3. How the design works
+## 1. Safety rules
 
-![Side view: frame (blue), rocker (yellow), paddle shoe (green)](images/assembly_side.png)
-
-* **Safety button, top-facing layout (default).** The rocker pivots ahead of
-  the button. The pusher screw sits close to the pivot (`lever_in`, 15 mm) and
-  the palm pad sits far from it (`lever_out`, 50 mm). This gives **3.3 : 1
-  leverage**: if the button needs 30 N (about 3 kg of force), the palm needs
-  only about 9 N. In exchange, the pad travels about 10 mm while the button
-  moves 3 mm, which is an easy, large movement.
-* **Safety button, rear-facing layout.** If the button faces you and you press
-  it horizontally, set `button_face = "rear"`. The rocker becomes an L-shaped
-  bell crank: pressing down on the pad pushes the screw tip forward into the
-  button.
-
-  ![Rear-facing button variant](images/rear_button_variant_side.png)
-* **Over-travel stops.** Two more screws beside the pusher land on the housing
-  when the button reaches the end of its travel. Extra force goes into the
-  housing shell instead of overloading the small button.
-* **Fold paddle.** The shoe adds `paddle_ext` (22 mm) to the paddle's length,
-  so the paddle needs about 1.8× less force. The extension also bends toward
-  the user (`ext_bend`), which brings the finger bar closer to the palm pad and
-  makes the squeeze shorter.
-* **Lanyard hole.** The finger bar has a 5 mm hole. If gripping is too hard,
-  tie a soft loop through it so she can pull the paddle with her wrist or
-  forearm instead.
-
-![Underside: paddle shoe and finger bar](images/assembly_underside.png)
-
-When you render the model, OpenSCAD's console shows the leverage, pad travel
-and **grip span** for your numbers. Grip span is the distance between the palm
-pad and the finger bar. Smaller is easier for weak hands; under about 75 mm is
-a good target.
+1. **Never fold the stroller with a child in it.** Keep fingers out of the
+   fold joints.
+2. **Leave the lock on.** Don't remove the lock slider or its elastic band.
+   The lock is what stops an accidental press from folding the stroller.
+3. At rest, there must be a **visible gap of about 0.5 mm** between the
+   plunger tip and the button. Nothing should press the button until the pad
+   is pressed.
+4. **After every unfold:** check the frame has latched (listen for the click,
+   then push down hard on the handlebar), and check that the lock knob has
+   sprung back out.
+5. **Pinch points:** keep fingers on top of the pad, not underneath it, and
+   away from the tray under the paddle.
+6. **Check all the bolts monthly.** If the clamps slip, stop using the aid
+   until they're re-tightened.
+7. **Print in PETG or ASA, not PLA.** PLA softens in a hot car.
+8. The aid leaves no marks. Remove it before any warranty claim.
 
 ---
 
-## 4. Step 1: Measure the stroller
+## 2. Other options
 
-Use calipers if you can (about $15). A ruler works for most values.
+* **Commercial products:** I couldn't find any retail product that does this
+  for this stroller, or for button-and-paddle folds in general.
+* **Mamazing support:** ask whether they offer accessibility advice or parts,
+  such as a softer button spring.
+* **Free volunteer builders:** *Makers Making Change* (makersmakingchange.com),
+  local makerspaces and *Tikkun Olam Makers* chapters build assistive devices
+  for free or at cost. Give them this folder.
+* **An occupational therapist** can confirm that a downward palm press is the
+  best motion for her, and check the forces.
 
-**Coordinate system:** X runs along the handlebar, Y points toward the person
-pushing, and Z points up. The origin is the **centre of the handlebar tube**,
-in the middle of the fold housing. Heights are easiest to measure from the top
-of the tube, then add half the tube diameter.
+---
 
-| # | What to measure | Parameter | Placeholder |
+## 3. Measure the stroller
+
+Measure while the stroller is unfolded and locked. Calipers help; a ruler
+works.
+
+**Coordinates:** **X** runs along the handlebar (+ = her **left** as she
+stands behind it). **Y** is toward her, and **Z** is up. The origin is the
+**centre of the handlebar tube** at the middle of the housing. Measure heights
+from the top of the bar, then subtract half the bar diameter.
+
+| # | Measurement | Parameter | Placeholder |
 |---|---|---|---|
-| 1 | Handlebar diameter, including the leather, on a straight round section next to the housing on each side. No calipers? Wrap a paper strip around it, mark the overlap, and divide the length by 3.14. | `bar_d` | 25 |
-| 2 | Width of the fold housing along the bar | `housing_w` | 60 |
-| 3 | Straight round bar beside the housing, each side (needs at least `clamp_w` + `housing_gap` = 20 mm) | (check only) | — |
-| 4 | Housing front face and rear face, measured from the bar centre (front is negative) | `housing_front_y`, `housing_rear_y` | −18, 18 |
-| 5 | Height of the housing top above the bar centre | `housing_top_z` | 20 |
-| 6 | Which face the safety button is on: top or rear (toward you) | `button_face` | top |
-| 7 | Button centre: its Y position for a top button, or its Z position for a rear button | `button_y` / `button_z` | 0 / 8 |
-| 8 | How far the button sticks out at rest | `button_proud` | 1.5 |
-| 9 | How far the button moves in before the paddle unlocks | `button_travel` | 3 |
-| 10 | Paddle hinge position (Y, Z). If you can't see it, estimate where the paddle pivots. | `paddle_root_y`, `paddle_root_z` | −8, −10 |
-| 11 | Paddle angle from straight down, positive = tilted toward you | `paddle_angle` | 30 |
-| 12 | Paddle length from hinge to tip, plus its width and thickness at the tip | `paddle_len`, `paddle_w`, `paddle_t` | 25, 28, 6 |
-| 13 | Is the housing surface flat about 12 mm each side of the button? (That's where the stop screws land.) If not, change `stop_dx`. | `stop_dx` | 12 |
+| 1 | Bar diameter where the clamps go: a straight, round section about 50–64 mm each side of the housing centre (the model prints the exact range) | `bar_d` | 28 |
+| 2 | Width of the housing's lower box, along the bar | `housing_w` | 64 |
+| 3 | Housing rear face and front face (Y) | `housing_rear_y`, `housing_front_y` | 16, −16 |
+| 4 | Housing underside (Z), where the paddle comes out | `housing_bottom_z` | −44 |
+| 5 | Button centre: its sideways offset (negative = her right), Y and Z on the surface | `button_x`, `button_y`, `button_z` | −10, 10, −32 |
+| 6 | Button face tilt (0 = faces straight back, 90 = faces down) | `button_angle` | 45 |
+| 7 | How far the button sticks out, and how far it moves before the paddle unlocks | `button_proud`, `button_travel` | 2, 3 |
+| 8 | Paddle width, depth, centre Y, and how far it hangs below the housing | `paddle_w`, `paddle_d`, `paddle_y`, `paddle_drop` | 56, 16, 0, 8 |
+| 9 | How far the paddle moves up to release | `paddle_travel` | 6 |
+| 10 | **Button force:** push the button in by pressing a kitchen scale against it. Read the kg and multiply by 10 to get newtons. | `button_force` | 10 |
+| 11 | **Paddle force:** hold the button in, hook a luggage scale under the paddle with a loop of string, and pull up until it releases | `paddle_force` | 20 |
+| 12 | Gap between the housing side and anything else (screws, flares) where the stirrup straps pass | `housing_clear` | 1.5 |
 
-**Take phone photos** from the side (looking along the bar), from above and
-from below, with a ruler in the shot. They help a lot if you need to come back
-and adjust a dimension, or if you hand the project to a volunteer builder.
-
-**Button on the side of the housing** (pressed along the bar): this layout
-isn't modelled yet. The rocker's pivot would need to turn 90°. Send photos and
-it can be added.
+Take phone photos with a ruler in the shot, straight from the side (along the
+bar) and from behind. That makes checking and adjusting much easier.
 
 ---
 
-## 5. Step 2: Generate the parts
+## 4. Generate the parts
 
-1. Install the free program [OpenSCAD](https://openscad.org/).
-2. Open `fold_assist.scad`, then choose **Window → Customizer**. Enter your
-   measurements, which are grouped the same way as the table above.
-3. Press **F5**. The default `part = "assembly"` shows everything fitted on a
-   stand-in of your stroller. Check that:
-   * the console shows no red `ERROR: Assertion` lines (each one says what to
+1. Install [OpenSCAD](https://openscad.org/), which is free. Open
+   `fold_assist.scad`, then choose **Window → Customizer**.
+2. Enter the measurements and press **F5**. Check that:
+   * the console shows no `ERROR: Assertion` lines (each one says what to
      change);
-   * the yellow screw tip lines up with the red button;
-   * the green shoe sits on the end of the orange paddle;
-   * the console's **GRIP SPAN** is comfortable for her hand.
-4. For each printable part, set `part` and press **F6**, then **File → Export → STL**:
-   `fit_test_clamp`, `frame`, `clamp_lower`, `rocker`, `paddle_shoe`, `tip_cap`.
-
-From the command line, the same export is:
+   * the **press** slider (Preview section) moved from 0 to 1 shows the button
+     going in first, then the paddle going up, with nothing hitting anything;
+   * `section = true` lets you inspect the plunger, and `show_plates = false`
+     shows the lever;
+   * the console's **PALM FORCE** and **PAD moves** values are acceptable.
+3. Set `part` to each item in the table below, press **F6**, then
+   **File → Export → STL**. From the command line:
 
 ```sh
-for p in fit_test_clamp frame clamp_lower rocker paddle_shoe tip_cap; do
+for p in fit_test_clamp clamp_upper hanger_her_left hanger_her_right lever plunger \
+         stirrup stop_tube lock_slider tip_cap; do
   openscad -o "$p.stl" -D "part=\"$p\"" fold_assist.scad
 done
 ```
 
-You can also save your measurements as a preset in the Customizer and pass
-them with `-p presets.json -P <name>`.
+## 5. Print
 
----
-
-## 6. Step 3: Print
-
-**Print `fit_test_clamp` first.** It takes about 30 minutes. Bolt it onto the
-handlebar with the liner in place and check that it grips firmly without
-rotating, and that the halves don't touch when tight. If it's loose, lower
+**Print `fit_test_clamp` first.** It takes about 30 minutes. It must grip the
+bar firmly, with its liner fitted, without rotating. If it's loose, lower
 `bar_d` by 0.3 mm; if it's tight, raise it.
 
-| Part | Qty | Material | Orientation (already set in the file) | Supports |
-|---|---|---|---|---|
-| `frame` | 1 | PETG or ASA | Beam and lug tops on the bed | Yes, under the clamp arms (tree supports work well) |
-| `clamp_lower` | 2 (both in one file) | PETG or ASA | Split face on the bed | No |
-| `rocker` | 1 | PETG or ASA | Palm pad face down | Yes, under the arm and head |
-| `paddle_shoe` | 1 | PETG or ASA | Standing on the flat under the finger bar, pocket up | No |
-| `tip_cap` | 4 (one spare) | **TPU** (or use rubber caps instead) | As exported | No |
+| Part | Qty | Material | Notes |
+|---|---|---|---|
+| `clamp_upper` | 1 file (2 caps) | PETG/ASA | Split face down |
+| `hanger_her_left`, `hanger_her_right` | 1 each | PETG/ASA | Inner face down. 5 walls. These carry all the load. |
+| `lever` | 1 | PETG/ASA | Pad face down, **tree supports**, 5 walls, 50% infill |
+| `plunger` | 1 | PETG/ASA | As exported, no supports |
+| `stirrup` | 1 | PETG/ASA | Flat, no supports |
+| `stop_tube` | 1 | PETG/ASA | Standing up, use a brim |
+| `lock_slider` | 1 | PETG/ASA | Flat, no supports |
+| `tip_cap` | 1–2 | **TPU** | Soft cap for the plunger tip screw (a rubber cap works too) |
 
-Settings: 0.2 mm layers, at least 4 walls (perimeters), 40% gyroid infill,
-and 5 top and bottom layers. Strength comes from the walls.
-
-### Hardware (all M4, from any hardware store)
+### Hardware
 
 | Item | Qty | Use |
 |---|---|---|
-| M4 × 16 socket-head bolt | 4 | Clamp bolts, inserted from below |
-| M4 nyloc nut | 4 | Clamp nuts (slide into the side slots of the frame ears) |
-| M4 × 40 bolt + nyloc nut + 2 washers | 1 | Rocker pivot |
-| M4 × 16–20 set screw (grub screw) | 3 | Button pusher + 2 over-travel stops |
-| M4 nyloc nut | 3 | Captured in the rocker; the nylon insert stops the screws from creeping |
-| 1 mm rubber sheet, silicone self-fusing tape, or a bike inner-tube strip | about 10 × 2 cm | Liner under the clamps: protects the leather and stops rotation |
-| 12 mm hook-and-loop "one-wrap" strap, or 2 zip ties | 1 | Holds the paddle shoe on |
-| Self-adhesive felt or thin foam | small piece | Lines the paddle shoe pocket for a snug, scratch-free fit |
+| M4 threaded rod, about 125 mm, + 4 nyloc nuts + 4 washers | 2 | Pivot rod and stop rod |
+| M4 × 16 bolt + M4 nut | 4 | Clamps (bolt heads on top; nuts slide into the side slots of the lower ears) |
+| M4 × 12 bolt + washer | 2 | Stirrup top pins (threaded into the lever arm tips) |
+| M4 × 16 bolt | 2 | Stirrup guide pins (threaded into the hanger plates from outside) |
+| M4 × 16 bolt | 4 | Elastic pegs (threaded into the hanger plates) |
+| Compression spring, OD ≤ 8 mm, about 30 mm long, about 13 N at 25 mm (the console prints exact values) | 1 | Plunger. A hardware-store spring assortment is the easy way to get one. |
+| M3 × 16 bolt + nut | 1 | Plunger retaining pin |
+| M4 × 12 set screw + M4 nyloc | 1 | Plunger tip (adjustable) |
+| Small rubber bands or hair elastics | 3 | Two return bands for the lever, one for the lock |
+| 1 mm rubber sheet or silicone self-fusing tape | small | Clamp liner |
 
----
+## 6. Assemble
 
-## 7. Assembly and adjustment
+1. **Plunger:** drop the spring into the lever's bore. Put the nyloc nut in the
+   plunger nose, turn the plunger so its flat faces the M3 hole, push it in,
+   and fit the M3 pin and nut. Thread the M4 set screw into the nose and push
+   the TPU cap onto it.
+2. **Lock slider:** slide it into the channel in the lever's rear block from
+   the left end, with the foot hanging down through the slot.
+3. **Build the unit off the stroller:** stand the two hanger plates either
+   side of the lever. Pass the pivot rod through the plates and the lever
+   hub. Slide the stop tube onto the stop rod with **the collar just to her
+   RIGHT of centre** and the thin neck further right, then pass that rod
+   through the plates. Fit nyloc nuts and washers on both rods and snug them up.
+4. **Stirrup:** fit the M4 × 12 top pins through the strap slots into the
+   lever's arm tips. Fit the M4 × 16 guide pins from outside each plate into
+   the vertical strap slots.
+5. **Fit to the stroller:** wrap the liner around the bar. Offer the unit up
+   from below and behind so the tray goes under the paddle and the straps sit
+   either side of the housing. Put the clamp caps on top, slide the nuts into
+   the lower ear slots, and tighten the four bolts evenly.
+6. **Elastics:** loop a band from each stirrup top pin down to the lower peg
+   on the same side; these return the lever. Loop the third band from the
+   lock knob's hook to the upper peg on the plate on the same side, which is
+   her left.
+7. **Adjust:** with the lock on and the lever at rest, screw the plunger tip
+   out until it **almost** touches the button, leaving a gap of about 0.5 mm.
 
-1. **Liner:** wrap the liner around the handlebar where each clamp will sit.
-2. **Nuts:** press a nyloc nut into each of the 4 slots on the frame ears
-   (from the side), and one into each of the 3 hex pockets on the rocker.
-3. **Rocker:** put it between the frame lugs and fit the M4 × 40 pivot bolt with
-   washers and a nyloc nut. Tighten only until there's no wobble; the rocker
-   must swing freely.
-4. **Frame on the bar:** set the frame over the housing, fit the two lower
-   clamp halves from underneath, and insert the M4 × 16 bolts from below.
-   Centre the pusher over the button, then tighten the bolts evenly. Leave a
-   small gap between the clamp halves.
-5. **Pusher:** thread the centre set screw down until its tip (with a TPU cap)
-   **almost touches** the button, leaving a gap of about 0.5 mm. A sheet of
-   paper should slide between them.
-6. **Stops:** press the pad until the paddle just unlocks, then press slightly
-   further. Screw both stop screws in until they just touch the housing in
-   that position. Now the button can't be pushed past its travel.
-7. **Paddle shoe:** line the pocket with felt, slide it onto the paddle tip,
-   and wrap the strap through the groove around both. It must not slide off
-   when pulled.
+## 7. Test before relying on it (no child in the stroller)
 
-## 8. Test before relying on it (no child in the stroller)
+* [ ] Lock on: pressing hard on the pad doesn't move the button or the paddle.
+* [ ] Unlocked, press **slowly**: the button goes in first, then the tray
+      reaches the paddle, then the stroller releases.
+* [ ] Let go: the lever springs back up, and the **lock knob snaps back out on
+      its own**.
+* [ ] Fold and unfold 10 times. Watch that nothing rubs, catches or bends,
+      including during the fold itself.
+* [ ] After unfolding, the frame latches with a click and doesn't give when
+      you push down hard on the handlebar.
+* [ ] Check that it still folds compactly enough. If not, the aid comes off
+      by undoing 4 bolts.
+* [ ] Re-check the bolts after a week.
 
-* [ ] At rest, the button is fully out and **the paddle is locked**. Try pulling
-      the finger bar alone: the stroller must **not** fold.
-* [ ] Pressing the pad alone doesn't fold the stroller.
-* [ ] One whole-hand squeeze (pad and finger bar together) releases the fold.
-      If the paddle jams the button when both are squeezed at once, roll the
-      squeeze: palm first, then fingers.
-* [ ] Nothing hits the frame during the whole fold. Watch the finger bar and
-      the clamps as the stroller collapses, and fold and unfold it 10 times.
-* [ ] The stroller still folds into its carry bag with the aid fitted. If not,
-      the lower clamps and shoe come off in under a minute.
-* [ ] After unfolding, the frame locks with a click and doesn't give when you
-      push down on the handlebar.
-* [ ] Bolts are still tight after a week of use.
-
----
-
-## 9. Tuning and troubleshooting
+## 8. Tuning
 
 | Problem | What to change |
 |---|---|
-| Button still too hard | Decrease `lever_in` or increase `lever_out` (more leverage, more pad travel). |
-| Paddle still too hard | Increase `paddle_ext`, or use the lanyard loop. |
-| Hand can't span pad to bar | Decrease `pad_rise`, increase `ext_bend`, or decrease `paddle_ext`. Watch **GRIP SPAN**. |
-| Clamp rotates on the bar | Use a grippier liner (silicone tape) and tighten evenly. Check `bar_d`. |
-| `Cross-beam hits the housing` error | Increase `pusher_gap` or `lever_in` (in the rear layout, `lever_in` sets the pivot height). |
-| `Rocker arm would hit the housing` error | Increase `pad_rise`. |
-| Finger bar hits the clamps | Decrease `finger_w`. |
-| Paddle is squeezed toward the front of the stroller, not toward you | Set `ext_bend` negative and `shoe_open_side = -1`. |
-
-## 10. If one squeeze is still too much: a one-press version (not modelled yet)
-
-If coordinating a squeeze is still too hard, the next step is a **one-press
-sequencer**. A cord runs from the front tail of the rocker, which rises as the
-pad goes down, to the paddle shoe. The cord has a few millimetres of slack. A
-spring-loaded pusher replaces the solid screw so the rocker can keep rotating
-after the button bottoms out. Pressing the pad would then:
-
-1. take up the slack while pushing the button in, then
-2. tighten the cord and lift the paddle.
-
-That makes it **palm-only, one movement**. However, a single press on a single
-pad would fold the stroller. That weakens the two-action safety design, so it
-would need its own deliberate lock, such as a large flip-up guard over the pad.
-Try the squeeze version first, and have an OT assess her before going further.
+| Press is too heavy | Increase `pad_arm`. Check that the spring isn't stronger than needed (about 1.3× the button force is enough). |
+| Button isn't fully in before the paddle starts | Increase the tray gap: increase `rest_gap` slightly, or reduce `button_arm`. Check `button_travel`. |
+| Paddle doesn't release at the bottom of the stroke | Increase `paddle_travel` by 1 mm and reprint the lever and stop tube |
+| Lever doesn't return or the lock doesn't re-engage | Use stronger return bands. Check that the lever turns freely on its rod. |
+| Assertion "Front arms / stirrup hit the handlebar" | Lower `tip_z` |
+| Assertion "Pivot hub hits the housing" | Increase `button_arm` or `pusher_standoff` |
+| Stirrup rubs the housing | Increase `housing_clear` |
 
 ---
 
 ## Sources
 
+* Your photos of the controls (in `images/`)
 * [Mamazing Ultra Air product page](https://www.mamazing.com/products/ultra-air-compact-stroller-for-travel)
-* [Mommyhood101 Ultra Air review](https://mommyhood101.com/mamazing-ultra-air-stroller-review) (fold motion: lift up, then down)
-* [Reviewed.com Ultra Air review](https://reviewed.com/parenting/content/mamazing-ultra-air-travel-stroller-review)
-* [manuals.plus listing of the Ultra Air (Model S66) manual](https://manuals.plus/asin/B0CMJ1GKXM) (a third-party summary: press the release button on the handlebar while squeezing the secondary lever)
-* [Amazon listing](https://www.amazon.com/MAMAZING-Lightweight-Stroller-Airplane-Friendly-One-Handed/dp/B0CXXRN2QS)
+* [manuals.plus listing of the Ultra Air manual](https://manuals.plus/asin/B0CMJ1GKXM) (a third-party summary: press the release button while squeezing the secondary lever, then push the handle down)
+* [Mommyhood101 review](https://mommyhood101.com/mamazing-ultra-air-stroller-review)
